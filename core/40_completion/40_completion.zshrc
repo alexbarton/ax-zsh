@@ -5,6 +5,11 @@ autoload -Uz compinit
 
 zstyle ':completion:*' completer _expand _complete _ignored _correct _approximate
 
+# Allow one error per three characters typed for _correct and _approximate.
+# The default of two errors lets short words "correct" to unrelated names.
+zstyle -e ':completion:*:(correct|approximate):*' max-errors \
+	'reply=($(( ($#PREFIX + $#SUFFIX) / 3 )) numeric)'
+
 zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' list-colors ''
 zstyle ':completion:*' menu select

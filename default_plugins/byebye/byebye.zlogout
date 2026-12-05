@@ -1,7 +1,7 @@
 # AX-ZSH: Alex' Modular ZSH Configuration
 # byebye.zlogout -- Say goodbye to interactive users
 
-[[ -o interactive ]] || return
+[[ -o interactive ]] || return 0
 [[ -z "$AXZSH_PLUGIN_CHECK" ]] || return 92
 
 # Check for a container environment:

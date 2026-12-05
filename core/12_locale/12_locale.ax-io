@@ -25,7 +25,7 @@ fix_locale() {
 [[ -n "$AXZSH_DEBUG" ]] && echo "  LANG='${LANG:-(unset/empty)}' LANGUAGE='${LANGUAGE:-(unset/empty)}' LC_MESSAGES='${LC_MESSAGES:-(unset/empty)}'"
 local REPLY
 [[ -n "$LANG" ]] && fix_locale "$LANG" && LANG=$REPLY
-[[ -n "$LC_MESSAGES" ]] && fix_locale "$LC_MESSAGES" && LANG=$REPLY
+[[ -n "$LC_MESSAGES" ]] && fix_locale "$LC_MESSAGES" && LC_MESSAGES=$REPLY
 [[ -n "$AXZSH_DEBUG" ]] && echo "  LANG='${LANG:-(unset/empty)}' LANGUAGE='${LANGUAGE:-(unset/empty)}' LC_MESSAGES='${LC_MESSAGES:-(unset/empty)}' - after fix."
 unfunction fix_locale
 

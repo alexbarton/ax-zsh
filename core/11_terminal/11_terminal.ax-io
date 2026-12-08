@@ -9,5 +9,11 @@
 # an other shell.
 eval `SHELL=/bin/sh tset -Is -m "dec-vt52:vt52"`
 
+# tset(1) on macOS enables kernel tab expansion ("oxtabs"). The kernel then
+# counts escape sequences (window title, OSC 133 marks, colors) as visible
+# columns and expands tabs to the wrong width, so leave tabs to the terminal.
+# GNU stty(1) on Linux doesn't know "oxtabs", and tset doesn't set it there.
+stty -oxtabs 2>/dev/null
+
 # Save the initial TERM value:
 [[ -n "$TERM" && -z "$TERM_INITIAL" ]] && export TERM_INITIAL="$TERM"
